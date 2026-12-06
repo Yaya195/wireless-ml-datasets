@@ -1,0 +1,26 @@
+id: "openran-gym"
+name: "OpenRAN Gym"
+resource_kind: "benchmark-platform"
+description: "Open toolbox for O-RAN data collection and experimentation with data-driven xApps, programmable RAN control and associated datasets."
+provider: "OpenRAN Gym"
+url: "https://openrangym.com/"
+wireless_relevance: "wireless-specific"
+access: "mixed"
+collections: []
+search_guidance: "Use for experimental RAN control and to discover linked datasets. Existing ColO-RAN records remain separate."
+task_links: []
+references:
+- id: "official"
+  title: "OpenRAN Gym official platform"
+  url: "https://openrangym.com/"
+  doi: null
+  notes: null
+- id: "datasets"
+  title: "OpenRAN Gym datasets"
+  url: "https://openrangym.com/datasets"
+  doi: null
+  notes: null
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."

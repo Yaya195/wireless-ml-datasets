@@ -1,0 +1,127 @@
+id: "synthsom"
+name: "SynthSoM"
+aliases: []
+identity:
+  canonical_url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_SynthSoM"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Synthetic multimodal sensing and communication data integrating RF channel information, radar, RGB/depth images and LiDAR for Synesthesia of Machines research."
+released:
+  year: 2025
+  notes: "Scientific Data dataset descriptor."
+origin:
+  type: "simulation"
+  notes: "Aligned RF propagation and physical sensing simulations."
+modalities:
+- "channel-matrix"
+- "camera"
+- "lidar"
+- "radar"
+- "position"
+technologies: []
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "varies"
+  regimes:
+  - "sub-6-ghz"
+  - "mmwave"
+  bands: []
+  notes: null
+environments:
+- "outdoor"
+- "vehicular"
+- "aerial"
+mobility:
+  type: "mixed"
+temporal_structure: "sequence"
+formats:
+- "txt"
+- "mat"
+- "png"
+- "pfm"
+- "csv"
+ground_truth:
+- "channel"
+- "position"
+scale:
+  notes: "Multiple simulated ground and aerial configurations; exact counts vary by release and subset."
+access:
+  status: "open"
+  url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_SynthSoM"
+  notes: "Author-hosted data and code; full files were not downloaded."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "No dataset-specific license confirmed in the checked sources."
+official_resources:
+  homepage: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_SynthSoM"
+  repository: "https://github.com/PKU-PCNI/SynthSoM"
+references:
+- id: "dataset"
+  type: "data-host"
+  title: "SynthSoM author-hosted dataset"
+  url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_SynthSoM"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "SynthSoM: A synthetic intelligent multi-modal sensing-communication dataset for Synesthesia of Machines (SoM)"
+  url: "https://doi.org/10.1038/s41597-025-05065-x"
+  doi: "10.1038/s41597-025-05065-x"
+  notes: null
+- id: "wifo2"
+  type: "paper"
+  title: "WiFo-2: a generalist foundation model unifies heterogeneous wireless system design"
+  url: "https://doi.org/10.1093/nsr/nwag500"
+  doi: "10.1093/nsr/nwag500"
+  notes: null
+- id: "som2025"
+  type: "challenge"
+  title: "Official SoM2025 baseline"
+  url: "https://github.com/PKU-PCNI/SoM2025-baseline"
+  doi: null
+  notes: null
+tasks:
+- task: "channel-extrapolation"
+  scope: "Vision-aided frequency-domain channel prediction on a dataset constructed from SynthSoM, as demonstrated in WiFo-2."
+  inputs:
+  - "channel-matrix"
+  - "camera"
+  targets:
+  - "channel"
+  evidence:
+  - "wifo2"
+  context:
+    environments:
+    - "outdoor"
+    - "vehicular"
+    mobility: "mixed"
+    frequency_regimes: []
+- task: "localization"
+  scope: "Vision-aided wireless localization using the SynthSoM-generated challenge subset."
+  inputs:
+  - "channel-matrix"
+  - "camera"
+  targets:
+  - "position"
+  evidence:
+  - "som2025"
+  context:
+    environments:
+    - "outdoor"
+    - "vehicular"
+    mobility: "mixed"
+    frequency_regimes: []
+caveats:
+- text: "Task-specific benchmark subsets derived from SynthSoM are not interchangeable with the complete dataset; use the referenced benchmark split."
+  evidence:
+  - "wifo2"
+  - "som2025"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."

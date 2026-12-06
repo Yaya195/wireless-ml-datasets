@@ -1,0 +1,36 @@
+id: "sensing-data-protocol"
+name: "Sensing Data Protocol (SDP)"
+resource_kind: "benchmark-framework"
+description: "A protocol and evaluation framework for standardizing wireless sensing representations and benchmarking across heterogeneous signal datasets."
+provider: "SDP authors"
+url: "https://www.sdp8.org/"
+wireless_relevance: "wireless-specific"
+access: "mixed"
+collections: []
+search_guidance: "Use for cross-dataset sensing evaluation and standardized processing rather than counting the platform as a dataset."
+task_links:
+- task: "human-activity-recognition"
+  scope: "Standardized wireless sensing pipeline with activity-recognition datasets including XRF55 and Widar."
+  evidence:
+  - "code"
+  - "paper"
+references:
+- id: "official"
+  title: "SDP platform"
+  url: "https://www.sdp8.org/"
+  doi: null
+  notes: null
+- id: "code"
+  title: "SDP implementation"
+  url: "https://github.com/yuanhao-cui/SDP-Sensing-Data-Protocol-for-Scalable-Wireless-Sensing"
+  doi: null
+  notes: null
+- id: "paper"
+  title: "A Sensing Dataset Protocol for Benchmarking and Multi-Task Wireless Sensing"
+  url: "https://arxiv.org/abs/2512.12180"
+  doi: null
+  notes: null
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."

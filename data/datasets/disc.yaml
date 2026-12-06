@@ -1,0 +1,97 @@
+id: "disc"
+name: "DISC"
+aliases: []
+identity:
+  canonical_url: "https://softwarewng.networks.imdea.org/disc-a-dataset-for-integrated-sensing-and-communication-in-mmwave-systems/"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Measured 60 GHz IEEE 802.11ay channel impulse response sequences for communication-native human sensing, with uniform and traffic-dependent packet timing."
+released:
+  year: 2023
+  notes: "Dataset paper first posted in 2023; current official download page links the multipart release."
+origin:
+  type: "measurement"
+  notes: "Full-duplex 60 GHz software-defined radio testbed in two indoor environments."
+modalities:
+- "cir"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations:
+- "phased-array"
+frequency:
+  status: "known"
+  regimes:
+  - "mmwave"
+  bands:
+  - label: "60 GHz"
+    center_ghz: 60
+    min_ghz: null
+    max_ghz: null
+  notes: null
+environments:
+- "indoor"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats:
+- "mat"
+- "npy"
+ground_truth:
+- "activity-label"
+- "user-id"
+scale:
+  participants: 7
+  scenarios: 3
+  notes: "DISC-A, DISC-B and DISC-C; uniform and nonuniform sampling. Three parts are not separate independent datasets."
+access:
+  status: "open"
+  url: "https://softwarewng.networks.imdea.org/disc-a-dataset-for-integrated-sensing-and-communication-in-mmwave-systems/"
+  notes: "Official multipart Zenodo downloads and processing code."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "No dataset-specific license confirmed in the checked sources."
+official_resources:
+  homepage: "https://softwarewng.networks.imdea.org/disc-a-dataset-for-integrated-sensing-and-communication-in-mmwave-systems/"
+  repository: "https://git2.networks.imdea.org/wng/disc_dataset"
+references:
+- id: "project"
+  type: "official-page"
+  title: "DISC dataset and download instructions"
+  url: "https://softwarewng.networks.imdea.org/disc-a-dataset-for-integrated-sensing-and-communication-in-mmwave-systems/"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "DISC: a Dataset for Integrated Sensing and Communication in mmWave Systems"
+  url: "https://arxiv.org/abs/2306.09469"
+  doi: null
+  notes: null
+tasks:
+- task: "human-activity-recognition"
+  scope: "Classify human activities from CIR-derived micro-Doppler features."
+  inputs:
+  - "cir"
+  targets:
+  - "activity-label"
+  evidence:
+  - "project"
+  - "paper"
+  context:
+    environments:
+    - "indoor"
+    mobility: "not-applicable"
+    frequency_regimes:
+    - "mmwave"
+caveats:
+- text: "DISC-B supports angle-based localization and tracking, but a localization task mapping is deferred until the available position references and evaluation protocol are confirmed."
+  evidence:
+  - "project"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."

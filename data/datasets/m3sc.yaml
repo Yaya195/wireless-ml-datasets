@@ -1,0 +1,102 @@
+id: "m3sc"
+name: "M³SC"
+aliases:
+- "M3SC"
+identity:
+  canonical_url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_M3SC"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Aligned simulated vehicular RF communication channels, mmWave radar, RGB/depth imagery and LiDAR across weather, traffic and propagation configurations."
+released:
+  year: 2023
+  notes: "China Communications dataset paper; the current author-hosted release advertises a larger collection than the original preprint."
+origin:
+  type: "simulation"
+  notes: "AirSim, WaveFarer and Wireless InSite aligned in physical and electromagnetic space."
+modalities:
+- "cir"
+- "channel-matrix"
+- "camera"
+- "lidar"
+- "radar"
+- "position"
+technologies:
+- "6g"
+generation_contexts:
+- "6g"
+radio_configurations:
+- "mimo"
+frequency:
+  status: "varies"
+  regimes:
+  - "sub-6-ghz"
+  - "mmwave"
+  bands: []
+  notes: null
+environments:
+- "outdoor"
+- "urban"
+- "suburban"
+- "rural"
+- "vehicular"
+mobility:
+  type: "mobile"
+temporal_structure: "sequence"
+formats: []
+ground_truth:
+- "position"
+- "channel"
+scale:
+  notes: "Current author-hosted card describes 200,000 channel matrices and 300,000 RGB images; original paper reports a smaller release."
+access:
+  status: "open"
+  url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_M3SC"
+  notes: "Author-hosted Hugging Face dataset page; full file downloads were not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "No dataset-specific license confirmed in the checked sources."
+official_resources:
+  homepage: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_M3SC"
+references:
+- id: "dataset"
+  type: "data-host"
+  title: "M³SC author-hosted dataset"
+  url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_named_M3SC"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "M3SC: A Generic Dataset for Mixed Multi-Modal (MMM) Sensing and Communication Integration"
+  url: "https://arxiv.org/abs/2306.14125"
+  doi: null
+  notes: null
+tasks:
+- task: "localization"
+  scope: "The dataset paper explicitly identifies extracting physical-space localization information from aligned V2V/V2I channel observations as a supported use; no standardized localization benchmark is claimed."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "position"
+  evidence:
+  - "paper"
+  context:
+    environments:
+    - "outdoor"
+    - "vehicular"
+    mobility: "mobile"
+    frequency_regimes:
+    - "sub-6-ghz"
+    - "mmwave"
+caveats:
+- text: "Dataset sizes differ between the original paper and current author-hosted release; record the exact subset and version when comparing results."
+  evidence:
+  - "dataset"
+  - "paper"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."

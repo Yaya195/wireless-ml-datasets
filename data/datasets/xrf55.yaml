@@ -1,0 +1,106 @@
+id: "xrf55"
+name: "XRF55"
+aliases: []
+identity:
+  canonical_url: "https://aiotgroup.github.io/XRF55/"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Synchronized indoor human-action measurements from Wi-Fi CSI, RFID phase, mmWave radar and Kinect, with 55 action classes and 39 participants."
+released:
+  year: 2024
+  notes: "ACM IMWUT dataset paper."
+origin:
+  type: "measurement"
+  notes: "Four physical scenes with synchronized RF and visual observations."
+modalities:
+- "wifi-csi"
+- "radar"
+- "camera"
+technologies:
+- "wifi"
+- "rfid"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "known"
+  regimes:
+  - "sub-ghz"
+  - "sub-6-ghz"
+  - "mmwave"
+  bands:
+  - label: "Wi-Fi 5.64 GHz"
+    center_ghz: 5.64
+    min_ghz: null
+    max_ghz: null
+  - label: "Radar 60–64 GHz"
+    center_ghz: null
+    min_ghz: 60
+    max_ghz: 64
+  notes: "RFID is in the UHF band; the project page gives differing exact RFID carrier values in its abstract and hardware description."
+environments:
+- "indoor"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats: []
+ground_truth:
+- "activity-label"
+- "user-id"
+scale:
+  samples: 42900
+  participants: 39
+  scenarios: 4
+  notes: "55 action classes; 59 h 35 min."
+access:
+  status: "open"
+  url: "https://aiotgroup.github.io/XRF55/"
+  notes: "Official project links Kaggle downloads for RF data and SDP platform; availability of individual visual modalities differs."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "No dataset-specific license confirmed in the checked sources."
+official_resources:
+  homepage: "https://aiotgroup.github.io/XRF55/"
+  repository: "https://github.com/airslab2020/XRF55-repo"
+references:
+- id: "project"
+  type: "official-page"
+  title: "XRF55 official project and download links"
+  url: "https://aiotgroup.github.io/XRF55/"
+  doi: null
+  notes: null
+- id: "code"
+  type: "repository"
+  title: "XRF55 data and baseline code"
+  url: "https://github.com/airslab2020/XRF55-repo"
+  doi: null
+  notes: null
+tasks:
+- task: "human-activity-recognition"
+  scope: "Recognize indoor actions using Wi-Fi CSI or mmWave radar; RFID phase is another documented input."
+  inputs:
+  - "wifi-csi"
+  - "radar"
+  targets:
+  - "activity-label"
+  evidence:
+  - "project"
+  - "code"
+  context:
+    environments:
+    - "indoor"
+    mobility: "not-applicable"
+    frequency_regimes:
+    - "sub-6-ghz"
+    - "mmwave"
+caveats:
+- text: "RFID phase is documented in the source but has no dedicated modality token in the current controlled vocabulary; it is recorded in the description and technology metadata."
+  evidence:
+  - "project"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."

@@ -1,0 +1,107 @@
+id: "isac-uav"
+name: "ISAC UAV Dataset"
+aliases:
+- "TU Ilmenau ISAC UAV Dataset"
+identity:
+  canonical_url: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs/"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Outdoor multistatic UAV radar-localization measurements of time-varying channel transfer functions and synchronized RTK UAV position ground truth."
+released:
+  year: null
+  notes: "The associated measurement testbed paper appeared in 2023; the exact initial dataset release date was not established."
+origin:
+  type: "measurement"
+  notes: "One illuminator and three receivers capture UAV reflections in an urban outdoor environment."
+modalities:
+- "channel-matrix"
+- "position"
+technologies: []
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "known"
+  regimes:
+  - "sub-6-ghz"
+  bands:
+  - label: "3.75 GHz"
+    center_ghz: 3.75
+    min_ghz: null
+    max_ghz: null
+  notes: "100 MHz measurement bandwidth."
+environments:
+- "outdoor"
+- "urban"
+- "aerial"
+mobility:
+  type: "mobile"
+temporal_structure: "trajectory"
+formats:
+- "h5"
+ground_truth:
+- "position"
+scale:
+  scenarios: 60
+  size_gb: 200
+  notes: "360 H5 files in the currently documented release."
+access:
+  status: "request"
+  url: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs/docs/getting-started/"
+  notes: "Encrypted data; authors provide decryption password on request."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "No dataset-specific license confirmed in the checked sources."
+official_resources:
+  homepage: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs/"
+  repository: "https://github.com/EMS-TU-Ilmenau/isac-uav-dataset"
+  documentation: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs/docs/getting-started/"
+  loader: "https://github.com/EMS-TU-Ilmenau/isac-uav-dataset"
+references:
+- id: "project"
+  type: "official-page"
+  title: "ISAC UAV Dataset"
+  url: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs/"
+  doi: null
+  notes: null
+- id: "access"
+  type: "documentation"
+  title: "Getting Started"
+  url: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs/docs/getting-started/"
+  doi: null
+  notes: null
+- id: "code"
+  type: "repository"
+  title: "ISAC UAV Dataset downloader and demonstrations"
+  url: "https://github.com/EMS-TU-Ilmenau/isac-uav-dataset"
+  doi: null
+  notes: null
+tasks:
+- task: "localization"
+  scope: "Estimate UAV position using measured multistatic time-varying channel responses and RTK ground truth."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "position"
+  evidence:
+  - "project"
+  - "access"
+  context:
+    environments:
+    - "outdoor"
+    - "urban"
+    - "aerial"
+    mobility: "mobile"
+    frequency_regimes:
+    - "sub-6-ghz"
+caveats:
+- text: "The dataset is distributed under an access-request procedure, not unrestricted open download; the documented release is approximately 200 GB."
+  evidence:
+  - "access"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Metadata checked against the linked primary sources; dataset files were not downloaded."
