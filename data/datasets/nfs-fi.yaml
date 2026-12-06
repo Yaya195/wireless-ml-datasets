@@ -1,0 +1,77 @@
+id: "nfs-fi"
+name: "NFS-Fi"
+aliases: []
+identity:
+  canonical_url: "https://github.com/DeepWiSe888/NFS-Fi"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Multi-person activity-recognition Wi-Fi CSI dataset collected over multiple near-field links during ordinary smart-device traffic with 802.11ac/ax network interfaces."
+released:
+  year: 2026
+origin:
+  type: "measurement"
+modalities:
+- "wifi-csi"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "indoor"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats: []
+ground_truth:
+- "activity-label"
+- "user-id"
+scale: {}
+access:
+  status: "open"
+  url: "https://github.com/DeepWiSe888/NFS-Fi"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://github.com/DeepWiSe888/NFS-Fi"
+  repository: "https://github.com/DeepWiSe888/NFS-Fi"
+  loader: "https://github.com/DeepWiSe888/NFS-Fi"
+references:
+- id: "project"
+  type: "repository"
+  title: "NFS-Fi dataset description, downloads and processing code"
+  url: "https://github.com/DeepWiSe888/NFS-Fi"
+  doi: null
+  notes: null
+tasks:
+- task: "human-activity-recognition"
+  scope: "Recognize simultaneous human activities from near-field multi-link CSI sequences."
+  inputs:
+  - "wifi-csi"
+  targets:
+  - "activity-label"
+  evidence:
+  - "project"
+  context:
+    environments:
+    - "indoor"
+    mobility: "not-applicable"
+    frequency_regimes: []
+caveats:
+- text: "Repository software licensing is not assumed to cover the separately hosted dataset files."
+  evidence:
+  - "project"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

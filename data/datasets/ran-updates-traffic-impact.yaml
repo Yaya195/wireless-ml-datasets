@@ -1,0 +1,83 @@
+id: "ran-updates-traffic-impact"
+name: "RAN Updates Traffic Impact Dataset"
+aliases: []
+identity:
+  canonical_url: "https://github.com/nds-group/ran-updates"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Normalized hourly uplink and downlink traffic time series from operational radio carriers surrounding network update events, with carrier metadata."
+released:
+  year: 2026
+origin:
+  type: "measurement"
+modalities:
+- "traffic"
+- "network-kpi"
+technologies: []
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "urban"
+- "suburban"
+- "rural"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats:
+- "parquet"
+ground_truth:
+- "traffic-volume"
+- "timestamp"
+scale:
+  sequences: 1931
+  notes: "120-day observation windows centered on each RAN update."
+access:
+  status: "open"
+  url: "https://github.com/nds-group/ran-updates"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://github.com/nds-group/ran-updates"
+  repository: "https://github.com/nds-group/ran-updates"
+references:
+- id: "project"
+  type: "repository"
+  title: "RAN Updates Traffic Impact Dataset and INFOCOM 2026 paper citation"
+  url: "https://github.com/nds-group/ran-updates"
+  doi: null
+  notes: null
+tasks:
+- task: "traffic-prediction"
+  scope: "Forecast carrier traffic around operational RAN modifications."
+  inputs:
+  - "traffic"
+  targets:
+  - "traffic-volume"
+  evidence:
+  - "project"
+  context:
+    environments:
+    - "urban"
+    - "suburban"
+    - "rural"
+    mobility: "not-applicable"
+    frequency_regimes: []
+caveats:
+- text: "Traffic volumes are z-score normalized and carrier identifiers anonymized; absolute traffic volumes cannot be recovered from the released columns alone."
+  evidence:
+  - "project"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

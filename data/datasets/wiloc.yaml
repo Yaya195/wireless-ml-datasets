@@ -1,0 +1,88 @@
+id: "wiloc"
+name: "WiLoc"
+aliases: []
+identity:
+  canonical_url: "https://arxiv.org/abs/2602.09115"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Large measured Wi-Fi CSI corpus with location ground truth for supervised localization and transfer learning across indoor and outdoor environments."
+released:
+  year: 2026
+origin:
+  type: "measurement"
+modalities:
+- "wifi-csi"
+- "position"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "indoor"
+- "outdoor"
+- "urban"
+mobility:
+  type: "mobile"
+temporal_structure: "mixed"
+formats: []
+ground_truth:
+- "position"
+scale:
+  sites: 16
+  notes: "Over 12 million UE locations, over 3,000 APs, 16 buildings and more than 30 streets."
+access:
+  status: "request"
+  url: "https://arxiv.org/abs/2602.09115"
+  notes: "USC WiDeS project page links a download request form."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://arxiv.org/abs/2602.09115"
+references:
+- id: "paper"
+  type: "paper"
+  title: "WiLoc: Massive Measured Dataset of Wi-Fi Channel State Information with Application to Machine-Learning Based Localization"
+  url: "https://arxiv.org/abs/2602.09115"
+  doi: null
+  notes: null
+- id: "lab"
+  type: "official-page"
+  title: "USC WiDeS WiLoc download information"
+  url: "https://wides.usc.edu/research_matlab.html"
+  doi: null
+  notes: null
+tasks:
+- task: "localization"
+  scope: "Predict UE location using Wi-Fi CSI, including transfer learning across environments."
+  inputs:
+  - "wifi-csi"
+  targets:
+  - "position"
+  evidence:
+  - "paper"
+  - "lab"
+  context:
+    environments:
+    - "indoor"
+    - "outdoor"
+    - "urban"
+    mobility: "mobile"
+    frequency_regimes: []
+caveats:
+- text: "The lab page reports UE locations rather than an independently verified number of CSI frames; dataset access is via the linked form."
+  evidence:
+  - "lab"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

@@ -1,0 +1,91 @@
+id: "luvira"
+name: "LuViRA"
+aliases: []
+identity:
+  canonical_url: "https://github.com/ilaydayaman/LuViRA_Dataset"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Synchronized indoor robot trajectories recorded with radio, vision and audio sensors with a common position reference."
+released:
+  year: 2024
+origin:
+  type: "measurement"
+modalities:
+- "channel-matrix"
+- "camera"
+- "position"
+technologies: []
+generation_contexts: []
+radio_configurations:
+- "massive-mimo"
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "indoor"
+- "laboratory"
+mobility:
+  type: "mobile"
+temporal_structure: "trajectory"
+formats: []
+ground_truth:
+- "position"
+scale:
+  sequences: 89
+  notes: "89 trajectories; audio data are also available but no audio modality token exists."
+access:
+  status: "open"
+  url: "https://github.com/ilaydayaman/LuViRA_Dataset"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://github.com/ilaydayaman/LuViRA_Dataset"
+  repository: "https://github.com/ilaydayaman/LuViRA_Dataset"
+references:
+- id: "project"
+  type: "repository"
+  title: "Lund University Vision, Radio, and Audio Dataset"
+  url: "https://github.com/ilaydayaman/LuViRA_Dataset"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "The LuViRA Dataset: Synchronized Vision, Radio, and Audio Sensors for Indoor Localization"
+  url: "https://arxiv.org/abs/2302.05309"
+  doi: null
+  notes: null
+- id: "baseline"
+  type: "paper"
+  title: "LuViRA Dataset Validation and Discussion: Comparing Vision, Radio, and Audio Sensors for Indoor Localization"
+  url: "https://arxiv.org/abs/2309.02961"
+  doi: null
+  notes: null
+tasks:
+- task: "localization"
+  scope: "Indoor mobile-platform localization from radio measurements, with synchronized vision available for comparison or fusion."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "position"
+  evidence:
+  - "paper"
+  - "baseline"
+  context:
+    environments:
+    - "indoor"
+    - "laboratory"
+    mobility: "mobile"
+    frequency_regimes: []
+caveats: []
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

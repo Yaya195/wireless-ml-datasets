@@ -1,0 +1,118 @@
+id: "mamimo-uav-3d-csi"
+name: "MaMIMO-UAV 3D Channel State Information Dataset"
+aliases: []
+identity:
+  canonical_url: "https://doi.org/10.48804/0IMQDF"
+  version: "3.0"
+  external_ids:
+  - scheme: "doi"
+    value: "10.48804/0IMQDF"
+status: "verified"
+resource_type: "dataset"
+description: "Measured air-to-ground CSI between a drone transmitting pilots along campus trajectories and a skyward-facing 64-element base-station array."
+released:
+  year: 2023
+origin:
+  type: "measurement"
+modalities:
+- "channel-matrix"
+- "position"
+technologies: []
+generation_contexts: []
+radio_configurations:
+- "massive-mimo"
+frequency:
+  status: "known"
+  regimes:
+  - "sub-6-ghz"
+  bands:
+  - label: "2.61 GHz"
+    center_ghz: 2.61
+  notes: null
+environments:
+- "outdoor"
+- "campus"
+- "aerial"
+- "parking-lot"
+mobility:
+  type: "mobile"
+temporal_structure: "trajectory"
+formats:
+- "bin"
+- "csv"
+ground_truth:
+- "channel"
+- "position"
+scale: {}
+access:
+  status: "open"
+  url: "https://doi.org/10.48804/0IMQDF"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "known"
+  name: "CC BY-NC 4.0"
+  url: "https://creativecommons.org/licenses/by-nc/4.0/"
+  notes: null
+official_resources:
+  homepage: "https://doi.org/10.48804/0IMQDF"
+references:
+- id: "data"
+  type: "data-host"
+  title: "MaMIMO-UAV 3D Channel State Information Dataset"
+  url: "https://doi.org/10.48804/0IMQDF"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "3D Non-Stationary Channel Measurement and Analysis for MaMIMO-UAV Communications"
+  url: "https://doi.org/10.1109/TVT.2023.3340447"
+  doi: "10.1109/TVT.2023.3340447"
+  notes: null
+- id: "cfm"
+  type: "paper"
+  title: "CFM-Bench: A Unified Multi-Domain, Multi-Task Benchmark for Channel Foundation Models"
+  url: "https://arxiv.org/abs/2607.14975"
+  doi: null
+  notes: null
+tasks:
+- task: "localization"
+  scope: "Position estimation from CSI in the MaMIMO-UAV E2 domain of CFM-Bench."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "position"
+  evidence:
+  - "cfm"
+  context:
+    environments:
+    - "outdoor"
+    - "campus"
+    - "aerial"
+    mobility: "mobile"
+    frequency_regimes:
+    - "sub-6-ghz"
+- task: "channel-extrapolation"
+  scope: "Frequency-domain CSI extrapolation from the measured E2 domain."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "channel"
+  evidence:
+  - "cfm"
+  context:
+    environments:
+    - "outdoor"
+    - "campus"
+    - "aerial"
+    mobility: "mobile"
+    frequency_regimes:
+    - "sub-6-ghz"
+caveats:
+- text: "CFM-Bench uses a task-specific subset and evaluation protocol, not every file in the V3 release."
+  evidence:
+  - "data"
+  - "cfm"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

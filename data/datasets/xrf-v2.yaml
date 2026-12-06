@@ -1,0 +1,91 @@
+id: "xrf-v2"
+name: "XRF V2 / XRFv2 Plus"
+aliases:
+- "XRFV2"
+- "XRFv2 Plus"
+identity:
+  canonical_url: "https://github.com/airslab2020/XRFV2"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset-family"
+description: "Continuous human-action recordings combining Wi-Fi CSI with wearable IMUs. The 2026 Plus release reorganizes the original recording corpus into aligned sensor, body, visual feature and language annotations."
+released:
+  year: 2025
+origin:
+  type: "measurement"
+modalities:
+- "wifi-csi"
+- "imu"
+- "camera"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "indoor"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats: []
+ground_truth:
+- "activity-label"
+- "pose"
+scale:
+  sequences: 853
+  notes: "853 valid continuous action sequences in Plus, not an independent acquisition campaign."
+access:
+  status: "open"
+  url: "https://github.com/airslab2020/XRFV2"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://github.com/airslab2020/XRFV2"
+  repository: "https://github.com/airslab2020/XRFV2"
+references:
+- id: "project"
+  type: "repository"
+  title: "XRF V2 official project and downloads"
+  url: "https://github.com/airslab2020/XRFV2"
+  doi: null
+  notes: null
+- id: "plus"
+  type: "data-host"
+  title: "XRFv2 Plus dataset"
+  url: "https://zenodo.org/records/20564312"
+  doi: null
+  notes: null
+tasks:
+- task: "human-activity-recognition"
+  scope: "Continuous action recognition and temporal action annotation from Wi-Fi and wearable signals."
+  inputs:
+  - "wifi-csi"
+  - "imu"
+  targets:
+  - "activity-label"
+  evidence:
+  - "project"
+  - "plus"
+  context:
+    environments:
+    - "indoor"
+    mobility: "not-applicable"
+    frequency_regimes: []
+caveats:
+- text: "Plus is derived from the original recordings and must not be treated as an independent test corpus. Raw RGB video is excluded from the public release."
+  evidence:
+  - "project"
+  - "plus"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

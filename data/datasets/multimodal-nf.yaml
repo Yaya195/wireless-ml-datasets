@@ -1,0 +1,107 @@
+id: "multimodal-nf"
+name: "Multimodal-NF"
+aliases: []
+identity:
+  canonical_url: "https://huggingface.co/datasets/lmyxxn/MultimodalNF"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Synthetic near-field low-altitude wireless CSI with RGB, LiDAR, GPS, beam indices and gains along UAV trajectories."
+released:
+  year: 2026
+origin:
+  type: "simulation"
+modalities:
+- "channel-matrix"
+- "camera"
+- "lidar"
+- "gnss"
+- "beam-power"
+technologies: []
+generation_contexts: []
+radio_configurations:
+- "mimo"
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "outdoor"
+- "aerial"
+mobility:
+  type: "mobile"
+temporal_structure: "trajectory"
+formats: []
+ground_truth:
+- "channel"
+- "beam-index"
+- "beam-power"
+- "position"
+scale: {}
+access:
+  status: "open"
+  url: "https://huggingface.co/datasets/lmyxxn/MultimodalNF"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://huggingface.co/datasets/lmyxxn/MultimodalNF"
+  repository: "https://github.com/Lmyxxn/Multimodal-NF"
+references:
+- id: "data"
+  type: "data-host"
+  title: "MultimodalNF author-hosted dataset"
+  url: "https://huggingface.co/datasets/lmyxxn/MultimodalNF"
+  doi: null
+  notes: null
+- id: "code"
+  type: "repository"
+  title: "Multimodal-NF dataset schema and codebooks"
+  url: "https://github.com/Lmyxxn/Multimodal-NF"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "Multimodal-NF: A Wireless Dataset for Near-Field Low-Altitude Sensing and Communications"
+  url: "https://doi.org/10.1109/LWC.2026.3702704"
+  doi: "10.1109/LWC.2026.3702704"
+  notes: null
+tasks:
+- task: "channel-prediction"
+  scope: "Predict future CSI along temporally consistent UAV trajectories."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "channel"
+  evidence:
+  - "code"
+  context:
+    environments:
+    - "outdoor"
+    - "aerial"
+    mobility: "mobile"
+    frequency_regimes: []
+- task: "beam-tracking"
+  scope: "Track near-field beam indices along UAV trajectories using sequential channel observations."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "beam-index"
+  evidence:
+  - "code"
+  context:
+    environments:
+    - "outdoor"
+    - "aerial"
+    mobility: "mobile"
+    frequency_regimes: []
+caveats: []
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

@@ -1,0 +1,87 @@
+id: "rf-coexistence-spectrograms-2026"
+name: "RF Spectrograms for Drone, Wi-Fi and Bluetooth Coexistence"
+aliases:
+- "Dataset_Drones_Bluetooth_Wifi"
+identity:
+  canonical_url: "https://data.mendeley.com/datasets/y4w96kzsb5/1"
+  version: "1"
+  external_ids:
+  - scheme: "doi"
+    value: "10.17632/y4w96kzsb5.1"
+status: "verified"
+resource_type: "dataset"
+description: "Measured 2.4 GHz RF spectrograms and labeled time-frequency signal classes from a shared-band coexistence experiment."
+released:
+  year: 2026
+origin:
+  type: "measurement"
+modalities:
+- "spectrum"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "known"
+  regimes:
+  - "sub-6-ghz"
+  bands:
+  - label: "2.438 GHz"
+    center_ghz: 2.438
+  notes: null
+environments:
+- "indoor"
+- "outdoor"
+mobility:
+  type: "not-reported"
+temporal_structure: "snapshot"
+formats:
+- "png"
+- "txt"
+ground_truth:
+- "signal-class"
+scale:
+  samples: 6842
+  notes: "22,375 annotations across three RF signal classes."
+access:
+  status: "open"
+  url: "https://data.mendeley.com/datasets/y4w96kzsb5/1"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "known"
+  name: "CC BY 4.0"
+  url: "https://creativecommons.org/licenses/by/4.0/"
+  notes: null
+official_resources:
+  homepage: "https://data.mendeley.com/datasets/y4w96kzsb5/1"
+references:
+- id: "data"
+  type: "data-host"
+  title: "Dataset_Drones_Bluetooth_Wifi"
+  url: "https://data.mendeley.com/datasets/y4w96kzsb5/1"
+  doi: null
+  notes: null
+tasks:
+- task: "signal-classification"
+  scope: "Classify spectrogram regions into the three documented wireless signal classes."
+  inputs:
+  - "spectrum"
+  targets:
+  - "signal-class"
+  evidence:
+  - "data"
+  context:
+    environments:
+    - "indoor"
+    - "outdoor"
+    mobility: "not-reported"
+    frequency_regimes:
+    - "sub-6-ghz"
+caveats:
+- text: "The published files are spectrogram images and annotations rather than the original raw I/Q stream."
+  evidence:
+  - "data"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

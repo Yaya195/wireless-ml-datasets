@@ -1,0 +1,22 @@
+id: "aerpaw-datasets"
+name: "AERPAW Dataset Portal"
+resource_kind: "data-portal"
+description: "Official NSF AERPAW catalogue of measured and simulated aerial wireless datasets including channel sounding, RF measurements, cellular telemetry and propagation experiments."
+provider: "NSF AERPAW"
+url: "https://aerpaw.org/experiments/datasets/"
+wireless_relevance: "wireless-specific"
+access: "mixed"
+collections: []
+search_guidance: "Discover distinct dataset releases and associated publications; curate eligible individual data resources separately with their own identities and evidence."
+task_links: []
+references:
+- id: "official"
+  title: "AERPAW datasets"
+  url: "https://aerpaw.org/experiments/datasets/"
+- id: "paper"
+  title: "Curated wireless datasets for aerial network research"
+  url: "https://www.nature.com/articles/s44459-026-00050-1"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

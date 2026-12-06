@@ -1,0 +1,81 @@
+id: "person-in-wifi-3d"
+name: "Person-in-WiFi 3D"
+aliases: []
+identity:
+  canonical_url: "https://aiotgroup.github.io/Person-in-WiFi-3D/"
+  version: null
+  external_ids: []
+status: "verified"
+resource_type: "dataset"
+description: "Multi-person 3D human pose estimation measurements from Wi-Fi devices with corresponding pose ground truth."
+released:
+  year: 2024
+origin:
+  type: "measurement"
+modalities:
+- "wifi-csi"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "indoor"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats: []
+ground_truth:
+- "pose"
+scale:
+  samples: 97000
+  participants: 7
+  notes: "More than 97,000 frames reported in the CVPR paper."
+access:
+  status: "registration"
+  url: "https://aiotgroup.github.io/Person-in-WiFi-3D/"
+  notes: "Project links SDP and Baidu download services; account requirements may depend on the host."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://aiotgroup.github.io/Person-in-WiFi-3D/"
+references:
+- id: "project"
+  type: "official-page"
+  title: "Person-in-WiFi 3D project and dataset downloads"
+  url: "https://aiotgroup.github.io/Person-in-WiFi-3D/"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "Person-in-WiFi 3D: End-to-End Multi-Person 3D Pose Estimation with Wi-Fi"
+  url: "https://openaccess.thecvf.com/content/CVPR2024/html/Yan_Person-in-WiFi_3D_End-to-End_Multi-Person_3D_Pose_Estimation_with_Wi-Fi_CVPR_2024_paper.html"
+  doi: null
+  notes: null
+tasks:
+- task: "pose-estimation"
+  scope: "Estimate multiple persons' 3D joint positions from Wi-Fi CSI."
+  inputs:
+  - "wifi-csi"
+  targets:
+  - "pose"
+  evidence:
+  - "project"
+  - "paper"
+  context:
+    environments:
+    - "indoor"
+    mobility: "not-applicable"
+    frequency_regimes: []
+caveats: []
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

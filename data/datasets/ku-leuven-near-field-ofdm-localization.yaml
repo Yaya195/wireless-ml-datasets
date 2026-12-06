@@ -1,0 +1,87 @@
+id: "ku-leuven-near-field-ofdm-localization"
+name: "Experimental OFDM Dataset for Distributed Near-Field Target Localization"
+aliases: []
+identity:
+  canonical_url: "https://doi.org/10.48804/WOYYTH"
+  version: null
+  external_ids:
+  - scheme: "doi"
+    value: "10.48804/WOYYTH"
+status: "verified"
+resource_type: "dataset"
+description: "Distributed 3.4 GHz OFDM measurements with two transmitters, four receivers, background recordings and motion-capture ground truth for a passive target at 16 positions."
+released:
+  year: 2026
+origin:
+  type: "measurement"
+modalities:
+- "iq"
+- "position"
+technologies: []
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "known"
+  regimes:
+  - "sub-6-ghz"
+  bands:
+  - label: "3.4 GHz"
+    center_ghz: 3.4
+  notes: null
+environments:
+- "indoor"
+- "laboratory"
+mobility:
+  type: "static"
+temporal_structure: "sequence"
+formats:
+- "zip"
+- "csv"
+ground_truth:
+- "position"
+scale:
+  scenarios: 16
+  size_gb: 5.6
+  notes: "20 frames per target position; common 20-frame background set."
+access:
+  status: "open"
+  url: "https://doi.org/10.48804/WOYYTH"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://doi.org/10.48804/WOYYTH"
+references:
+- id: "data"
+  type: "data-host"
+  title: "KU Leuven RDR experimental OFDM dataset and README"
+  url: "https://doi.org/10.48804/WOYYTH"
+  doi: null
+  notes: null
+tasks:
+- task: "device-free-localization"
+  scope: "Estimate a passive metallic target's position from distributed OFDM radio measurements."
+  inputs:
+  - "iq"
+  targets:
+  - "position"
+  evidence:
+  - "data"
+  context:
+    environments:
+    - "indoor"
+    - "laboratory"
+    mobility: "static"
+    frequency_regimes:
+    - "sub-6-ghz"
+caveats:
+- text: "Only stationary target positions in one laboratory setup are documented; not a dynamic tracking dataset."
+  evidence:
+  - "data"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

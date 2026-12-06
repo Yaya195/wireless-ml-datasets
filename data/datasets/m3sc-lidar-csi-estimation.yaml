@@ -1,0 +1,87 @@
+id: "m3sc-lidar-csi-estimation"
+name: "M³SC LiDAR-Aided CSI Estimation Dataset"
+aliases: []
+identity:
+  canonical_url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_for_LiDAR-Aided_CSI_Estimation"
+  version: null
+  external_ids: []
+status: "partially-verified"
+resource_type: "dataset"
+description: "Task-specific processed dataset derived from the M³SC urban-crossroad scenario, pairing roadside LiDAR features with 28 GHz V2I CSI."
+released:
+  year: 2026
+origin:
+  type: "simulation"
+modalities:
+- "lidar"
+- "channel-matrix"
+technologies: []
+generation_contexts: []
+radio_configurations:
+- "mimo"
+frequency:
+  status: "known"
+  regimes:
+  - "mmwave"
+  bands:
+  - label: "28 GHz"
+    center_ghz: 28
+  notes: null
+environments:
+- "outdoor"
+- "urban"
+- "vehicular"
+mobility:
+  type: "mobile"
+temporal_structure: "unknown"
+formats: []
+ground_truth:
+- "channel"
+scale:
+  samples: 4500
+access:
+  status: "unknown"
+  url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_for_LiDAR-Aided_CSI_Estimation"
+  notes: "Author-hosted dataset card identifies the release; actual file delivery not confirmed."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_for_LiDAR-Aided_CSI_Estimation"
+references:
+- id: "data"
+  type: "data-host"
+  title: "Author-hosted LiDAR-Aided CSI Estimation dataset"
+  url: "https://huggingface.co/datasets/pku-pcni-lab/Multi-modal_dataset_for_LiDAR-Aided_CSI_Estimation"
+  doi: null
+  notes: null
+tasks:
+- task: "channel-estimation"
+  scope: "Estimate CSI using roadside LiDAR information with the task-specific processed data."
+  inputs:
+  - "lidar"
+  targets:
+  - "channel"
+  evidence:
+  - "data"
+  context:
+    environments:
+    - "outdoor"
+    - "urban"
+    - "vehicular"
+    mobility: "mobile"
+    frequency_regimes:
+    - "mmwave"
+caveats:
+- text: "A separately identified processed release of M³SC, not independent measurements; data file availability and reuse terms require final confirmation."
+  evidence:
+  - "data"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."
+relations:
+  derived_from:
+  - "m3sc"

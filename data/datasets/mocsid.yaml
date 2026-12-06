@@ -1,0 +1,113 @@
+id: "mocsid"
+name: "MOCSID"
+aliases:
+- "Multi-cell Outdoors Channel State Information Dataset"
+identity:
+  canonical_url: "https://zenodo.org/records/14535165"
+  version: null
+  external_ids:
+  - scheme: "doi"
+    value: "10.5281/zenodo.14535165"
+status: "verified"
+resource_type: "dataset"
+description: "Spatially consistent multi-cell outdoor CSI and user trajectories generated with Sionna ray tracing for channel charting research."
+released:
+  year: 2025
+origin:
+  type: "ray-tracing"
+modalities:
+- "channel-matrix"
+- "position"
+technologies: []
+generation_contexts: []
+radio_configurations:
+- "mimo"
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "outdoor"
+- "campus"
+mobility:
+  type: "mobile"
+temporal_structure: "trajectory"
+formats:
+- "h5"
+ground_truth:
+- "position"
+scale:
+  size_gb: 17.9
+access:
+  status: "open"
+  url: "https://zenodo.org/records/14535165"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "known"
+  name: "ODC Open Database License v1.0"
+  url: "https://opendatacommons.org/licenses/odbl/1-0/"
+  notes: null
+official_resources:
+  homepage: "https://zenodo.org/records/14535165"
+  repository: "https://gitlab.inria.fr/channelcharting/outdoor_dataset"
+references:
+- id: "data"
+  type: "data-host"
+  title: "MOCSID dataset and generation code"
+  url: "https://zenodo.org/records/14535165"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "Multi-cell Outdoor Channel State Information Dataset (MOCSID)"
+  url: "https://zenodo.org/records/15294869"
+  doi: null
+  notes: null
+- id: "cfm"
+  type: "paper"
+  title: "CFM-Bench: A Unified Multi-Domain, Multi-Task Benchmark for Channel Foundation Models"
+  url: "https://arxiv.org/abs/2607.14975"
+  doi: null
+  notes: null
+tasks:
+- task: "channel-charting"
+  scope: "Learn spatially consistent channel charts from multi-cell CSI."
+  inputs:
+  - "channel-matrix"
+  targets: []
+  evidence:
+  - "data"
+  - "paper"
+  context:
+    environments:
+    - "outdoor"
+    - "campus"
+    mobility: "mobile"
+    frequency_regimes: []
+  evaluation_reference:
+  - "position"
+- task: "channel-prediction"
+  scope: "Temporal CSI forecasting using the MOCSID R2 benchmark subset."
+  inputs:
+  - "channel-matrix"
+  targets:
+  - "channel"
+  evidence:
+  - "cfm"
+  context:
+    environments:
+    - "outdoor"
+    - "campus"
+    mobility: "mobile"
+    frequency_regimes: []
+caveats:
+- text: "The 15294869 Zenodo record is the companion paper, not the reusable dataset. CFM-Bench uses selected data and its own splits."
+  evidence:
+  - "data"
+  - "paper"
+  - "cfm"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."

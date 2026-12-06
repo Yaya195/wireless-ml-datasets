@@ -1,0 +1,87 @@
+id: "ehunam"
+name: "EHUNAM"
+aliases: []
+identity:
+  canonical_url: "https://doi.org/10.6084/m9.figshare.28541225"
+  version: null
+  external_ids:
+  - scheme: "doi"
+    value: "10.6084/m9.figshare.28541225"
+status: "partially-verified"
+resource_type: "dataset"
+description: "Wi-Fi CSI measurements across eight environments for human activity recognition, occupancy/counting and machine activity sensing, including an industrial site."
+released:
+  year: 2025
+origin:
+  type: "measurement"
+modalities:
+- "wifi-csi"
+technologies:
+- "wifi"
+generation_contexts: []
+radio_configurations: []
+frequency:
+  status: "not-reported"
+  regimes: []
+  bands: []
+  notes: null
+environments:
+- "indoor"
+- "industrial"
+mobility:
+  type: "not-applicable"
+temporal_structure: "sequence"
+formats: []
+ground_truth:
+- "activity-label"
+scale:
+  scenarios: 8
+  participants: 21
+  notes: "23 measurement days and nine machines."
+access:
+  status: "open"
+  url: "https://doi.org/10.6084/m9.figshare.28541225"
+  notes: "Authoritative source provides data access links; full download not tested."
+license:
+  status: "not-reported"
+  name: null
+  url: null
+  notes: "Dataset-specific license not confirmed."
+official_resources:
+  homepage: "https://doi.org/10.6084/m9.figshare.28541225"
+references:
+- id: "data"
+  type: "data-host"
+  title: "EHUNAM dataset"
+  url: "https://doi.org/10.6084/m9.figshare.28541225"
+  doi: null
+  notes: null
+- id: "paper"
+  type: "paper"
+  title: "EHUNAM, a WiFi CSI-based dataset for human and machine sensing"
+  url: "https://www.nature.com/articles/s41597-025-06238-4"
+  doi: "10.1038/s41597-025-06238-4"
+  notes: null
+tasks:
+- task: "human-activity-recognition"
+  scope: "Classify human activities from CSI sequences."
+  inputs:
+  - "wifi-csi"
+  targets:
+  - "activity-label"
+  evidence:
+  - "paper"
+  context:
+    environments:
+    - "indoor"
+    - "industrial"
+    mobility: "not-applicable"
+    frequency_regimes: []
+caveats:
+- text: "Counting and machine activity are documented but have not been forced into the existing presence or human-activity task definitions. Dataset DOI is reported by the descriptor; the data-host response could not be independently inspected."
+  evidence:
+  - "paper"
+verification:
+  last_checked: "2026-12-05"
+  checked_by: "assistant"
+  notes: "Primary dataset or project pages and associated task evidence inspected; full data payloads not downloaded."
